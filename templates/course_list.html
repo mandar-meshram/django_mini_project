@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}
+Course List
+{% endblock %}
+{% block content %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Start Date</th>
+                <th>Instructors</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.title }}</td>
+                <td>{{ course.description }}</td>
+                <td>{{ course.start_date }}</td>
+                <td>
+                    {% for instructor in course.instructor.all %}
+                        {{ instructor.name }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        No instructor assigned
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
