@@ -11,3 +11,8 @@ class Student(models.Model):
 
     def __str__(self):
         return f'{self.name} with ID : {self.stu_id}' 
+    
+    def age(self):
+        from datetime import date
+        today = date.today()
+        return today.year - self.dob.year

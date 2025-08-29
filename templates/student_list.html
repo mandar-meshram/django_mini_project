@@ -10,6 +10,7 @@ Student List
             <tr>
                 <th>Name</th>
                 <th>Date of Birth</th>
+                <th>Age</th>
                 <th>Courses</th>
             </tr>
         </thead>
@@ -18,6 +19,7 @@ Student List
             <tr>
                 <td>{{ student.name }}</td>
                 <td>{{ student.dob }}</td>
+                <td>{{ student.age }}</td>
                 <td>
                     {% for course in student.courses.all %}
                         {{ course.title }}{% if not forloop.last %}, {% endif %}
@@ -30,3 +32,4 @@ Student List
         </tbody>
     </table>
 {% endblock %}
+
